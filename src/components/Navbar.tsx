@@ -18,7 +18,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
     <header className="nav-wrap">
       <div className="shell nav-inner">
         <a href="#top" className="nav-brand">
-          <span className="nav-mark" aria-hidden="true" />
+          <img src="/favicon.svg" alt="" width="24" height="24" className="nav-emblem" aria-hidden="true" />
           <span>ValentinusMarvel</span>
         </a>
 

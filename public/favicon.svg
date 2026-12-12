@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Valentinus Marvel monogram">
+  <defs>
+    <linearGradient id="vm-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E1E1C"/>
+      <stop offset="100%" stop-color="#10100F"/>
+    </linearGradient>
+    <linearGradient id="vm-accent" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F04E3E"/>
+      <stop offset="100%" stop-color="#C82D1F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Architectural dark obsidian frame -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#vm-bg)"/>
+  <rect x="3" y="3" width="58" height="58" rx="13" fill="none" stroke="#34332F" stroke-width="1.5"/>
+
+  <!-- Geometric V (Warm Bone) -->
+  <polygon
+    points="9.5,18.5 15.8,18.5 21.4,36.2 27.0,18.5 33.3,18.5 24.3,45.5 18.5,45.5"
+    fill="#F4F1EA"
+  />
+
+  <!-- Clean M left stem + central chevron (Warm Bone) -->
+  <polygon
+    points="30.0,18.5 35.8,18.5 41.8,32.0 47.8,18.5 53.6,18.5 44.3,39.5 39.3,39.5 35.2,30.2 35.2,45.5 30.0,45.5"
+    fill="#F4F1EA"
+  />
+
+  <!-- Signature Vermilion Crimson right structural pillar -->
+  <rect x="48.0" y="18.5" width="5.8" height="27.0" fill="url(#vm-accent)"/>
+</svg>

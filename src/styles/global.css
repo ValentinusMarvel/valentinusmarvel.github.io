@@ -86,11 +86,10 @@ p {
   letter-spacing: -0.02em;
 }
 
-.nav-mark {
-  width: 14px;
-  height: 14px;
-  background-color: var(--crimson);
-  border: 1.5px solid var(--rule);
+.nav-emblem {
+  width: 24px;
+  height: 24px;
+  display: block;
   flex-shrink: 0;
 }
 
