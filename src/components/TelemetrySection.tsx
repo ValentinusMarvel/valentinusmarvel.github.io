@@ -51,16 +51,16 @@ export function TelemetrySection(props: TelemetryProps) {
         <div className="section-title-group">
           <span className="section-swatch" aria-hidden="true" />
           <span className="section-index">03</span>
-          <h2 className="section-title">Live GitHub Telemetry</h2>
+          <h2 className="section-title">GitHub Activity</h2>
         </div>
-        <span className="section-note">Synced {props.updatedDate} across public &amp; private repos</span>
+        <span className="section-note">Updated {props.updatedDate}</span>
       </div>
 
       <div className="telemetry-frame">
         <div className="tel-left">
           <div className="panel-strip">
-            <span>Telemetry ledger</span>
-            <span>Hover bars to inspect weekly volume</span>
+            <span>Activity</span>
+            <span>Last 12 months</span>
           </div>
 
           <div className="kpi-cross">
@@ -123,8 +123,8 @@ export function TelemetrySection(props: TelemetryProps) {
 
         <div className="tel-right">
           <div className="panel-strip">
-            <span>Language footprint</span>
-            <span>Top {props.topLanguages.length} languages</span>
+            <span>Languages</span>
+            <span>Top {props.topLanguages.length}</span>
           </div>
 
           <div className="lang-body">

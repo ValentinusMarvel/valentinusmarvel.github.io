@@ -44,10 +44,10 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
           type="button"
           className="theme-btn"
           onClick={onToggleTheme}
-          aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
+          aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
         >
           {theme === "light" ? <Moon size={14} /> : <Sun size={14} />}
-          <span>{theme === "light" ? "Obsidian" : "Warm Paper"}</span>
+          <span>{theme === "light" ? "Dark" : "Light"}</span>
         </button>
       </div>
       <motion.div className="nav-progress" style={{ scaleX }} aria-hidden="true" />

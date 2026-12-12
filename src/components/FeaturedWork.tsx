@@ -23,81 +23,149 @@ const FILTERS: { key: DisciplineKey; label: string }[] = [
   { key: "distributed", label: "Distributed" },
 ];
 
-function ProjectArt({ art }: { art: ProjectCaseStudy["art"] }) {
+function WideVisualPanel({ art }: { art: "waveform" | "mesh" }) {
   if (art === "waveform") {
-    const bars = [14, 28, 20, 44, 26, 52, 32, 18, 40, 24];
+    const bars = [24, 46, 32, 68, 42, 84, 52, 30, 62, 38, 50, 26];
     return (
-      <svg width="118" height="72" viewBox="0 0 118 72" className="project-art" aria-hidden="true">
-        <rect x="1" y="1" width="116" height="70" fill="none" stroke="currentColor" strokeOpacity="0.3" />
-        {bars.map((h, i) => (
-          <rect
-            key={i}
-            x={8 + i * 10.2}
-            y={62 - h}
-            width="6"
-            height={h}
-            fill={i === 3 || i === 5 || i === 8 ? "var(--crimson)" : "currentColor"}
-            fillOpacity={i === 3 || i === 5 || i === 8 ? 1 : 0.42}
+      <div className="project-visual-pane" aria-hidden="true">
+        <div className="pane-head">
+          <span>SIGNAL / DP</span>
+          <span>LSTM</span>
+        </div>
+        <svg viewBox="0 0 200 120" className="pane-svg">
+          <line x1="0" y1="30" x2="200" y2="30" stroke="currentColor" strokeOpacity="0.14" strokeDasharray="3 4" />
+          <line x1="0" y1="68" x2="200" y2="68" stroke="currentColor" strokeOpacity="0.14" strokeDasharray="3 4" />
+          <line x1="0" y1="106" x2="200" y2="106" stroke="currentColor" strokeOpacity="0.35" />
+          {bars.map((h, i) => {
+            const hi = i === 3 || i === 5 || i === 8;
+            return (
+              <rect
+                key={i}
+                x={8 + i * 15.8}
+                y={106 - h}
+                width="9.5"
+                height={h}
+                fill={hi ? "var(--crimson)" : "currentColor"}
+                fillOpacity={hi ? 1 : 0.32}
+              />
+            );
+          })}
+          <path
+            d="M 8 86 Q 54 34, 92 22 T 192 78"
+            fill="none"
+            stroke="var(--crimson)"
+            strokeWidth="1.6"
+            strokeDasharray="4 3"
           />
-        ))}
-      </svg>
+        </svg>
+        <div className="pane-foot">
+          <span>FL + DP</span>
+          <span>MIA EVAL</span>
+        </div>
+      </div>
     );
   }
-  if (art === "prism") {
-    return (
-      <svg width="70" height="70" viewBox="0 0 70 70" className="project-art" aria-hidden="true">
-        <polygon
-          points="35,4 64,20 64,50 35,66 6,50 6,20"
+
+  return (
+    <div className="project-visual-pane" aria-hidden="true">
+      <div className="pane-head">
+        <span>TOPOLOGY</span>
+        <span>DOCKER</span>
+      </div>
+      <svg viewBox="0 0 200 120" className="pane-svg">
+        {/* Orthogonal architectural service bus strictly between box edges */}
+        <path
+          d="M 78 33 H 100 V 89 H 78 M 100 89 H 122"
           fill="none"
           stroke="currentColor"
+          strokeOpacity="0.45"
           strokeWidth="1.4"
         />
-        <polyline points="6,20 35,35 64,20" fill="none" stroke="currentColor" strokeWidth="1.3" />
-        <line x1="35" y1="35" x2="35" y2="66" stroke="currentColor" strokeWidth="1.3" />
+        <line
+          x1="78"
+          y1="33"
+          x2="122"
+          y2="33"
+          stroke="var(--jade)"
+          strokeWidth="1.6"
+          strokeDasharray="3 3"
+        />
+
+        <rect x="14" y="20" width="64" height="26" fill="var(--jade)" />
+        <text x="46" y="37" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="var(--jade-fg)" fontFamily="var(--font-mono)">
+          WS GATE
+        </text>
+
+        <rect x="122" y="20" width="64" height="26" fill="currentColor" fillOpacity="0.12" stroke="currentColor" strokeWidth="1.2" />
+        <text x="154" y="37" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="currentColor" fontFamily="var(--font-mono)">
+          ARENA JS
+        </text>
+
+        <rect x="14" y="76" width="64" height="26" fill="currentColor" fillOpacity="0.12" stroke="currentColor" strokeWidth="1.2" />
+        <text x="46" y="93" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="currentColor" fontFamily="var(--font-mono)">
+          JAVA SVC
+        </text>
+
+        <rect x="122" y="76" width="64" height="26" fill="none" stroke="var(--jade)" strokeWidth="1.5" />
+        <text x="154" y="93" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="var(--jade)" fontFamily="var(--font-mono)">
+          STATE
+        </text>
+      </svg>
+      <div className="pane-foot">
+        <span>POLYGLOT</span>
+        <span>REALTIME</span>
+      </div>
+    </div>
+  );
+}
+
+function CompactCornerArt({ art }: { art: "prism" | "pond" }) {
+  if (art === "prism") {
+    return (
+      <svg viewBox="0 0 140 140" className="compact-corner-art" aria-hidden="true">
         <polygon
-          points="35,16 52,25 35,35 18,25"
+          points="84,8 134,36 134,94 84,122 34,94 34,36"
           fill="currentColor"
-          fillOpacity="0.2"
+          fillOpacity="0.08"
           stroke="currentColor"
+          strokeOpacity="0.45"
+          strokeWidth="1.3"
+        />
+        <polyline points="34,36 84,65 134,36" fill="none" stroke="currentColor" strokeOpacity="0.4" strokeWidth="1.2" />
+        <line x1="84" y1="65" x2="84" y2="122" stroke="currentColor" strokeOpacity="0.4" strokeWidth="1.2" />
+        <polygon
+          points="84,26 114,44 84,62 54,44"
+          fill="currentColor"
+          fillOpacity="0.18"
+          stroke="currentColor"
+          strokeOpacity="0.65"
           strokeDasharray="3 2"
         />
       </svg>
     );
   }
-  if (art === "pond") {
-    const cells: { r: number; c: number; on: boolean }[] = [];
-    for (let r = 0; r < 4; r += 1) {
-      for (let c = 0; c < 4; c += 1) {
-        cells.push({ r, c, on: (r + c) % 3 === 0 || (r === 1 && c === 2) });
-      }
+
+  const cells: { r: number; c: number; lvl: number }[] = [];
+  for (let r = 0; r < 5; r += 1) {
+    for (let c = 0; c < 5; c += 1) {
+      if (c + (4 - r) < 3) continue;
+      const lvl = (r + c) % 3 === 0 ? 0.45 : (r === 1 && c === 3) ? 0.72 : 0.14;
+      cells.push({ r, c, lvl });
     }
-    return (
-      <svg width="58" height="58" viewBox="0 0 58 58" className="project-art" aria-hidden="true">
-        {cells.map((cell, idx) => (
-          <rect
-            key={idx}
-            x={cell.c * 14.5}
-            y={cell.r * 14.5}
-            width="11.5"
-            height="11.5"
-            fill="currentColor"
-            fillOpacity={cell.on ? 0.85 : 0.18}
-          />
-        ))}
-      </svg>
-    );
   }
   return (
-    <svg width="112" height="70" viewBox="0 0 112 70" className="project-art" aria-hidden="true">
-      <line x1="18" y1="18" x2="70" y2="12" stroke="currentColor" strokeOpacity="0.45" />
-      <line x1="18" y1="18" x2="46" y2="54" stroke="currentColor" strokeOpacity="0.45" />
-      <line x1="70" y1="12" x2="98" y2="44" stroke="currentColor" strokeOpacity="0.45" />
-      <line x1="46" y1="54" x2="98" y2="44" stroke="currentColor" strokeOpacity="0.45" />
-      <line x1="70" y1="12" x2="46" y2="54" stroke="var(--jade)" strokeWidth="1.8" strokeDasharray="3 3" />
-      <rect x="10" y="10" width="16" height="16" fill="var(--jade)" />
-      <rect x="62" y="4" width="16" height="16" fill="currentColor" />
-      <rect x="38" y="46" width="16" height="16" fill="var(--jade)" />
-      <rect x="90" y="36" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" />
+    <svg viewBox="0 0 110 110" className="compact-corner-art" aria-hidden="true">
+      {cells.map((cell, idx) => (
+        <rect
+          key={idx}
+          x={cell.c * 21 + 4}
+          y={cell.r * 21 + 4}
+          width="17"
+          height="17"
+          fill="currentColor"
+          fillOpacity={cell.lvl}
+        />
+      ))}
     </svg>
   );
 }
@@ -114,19 +182,20 @@ function TiltProjectCard({
   reducedMotion: boolean;
 }) {
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const isWide = project.layout === "wide";
 
   const handleMove = (e: React.PointerEvent<HTMLButtonElement>) => {
     if (reducedMotion) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / Math.max(rect.width, 1) - 0.5;
     const py = (e.clientY - rect.top) / Math.max(rect.height, 1) - 0.5;
-    setTilt({ rx: -py * 5.5, ry: px * 5.5 });
+    setTilt({ rx: -py * 4.5, ry: px * 4.5 });
   };
 
   return (
     <motion.button
       type="button"
-      className={`project-card theme-${project.theme}`}
+      className={`project-card theme-${project.theme}${isWide ? " is-wide" : " is-compact"}`}
       onClick={onOpen}
       onPointerMove={handleMove}
       onPointerLeave={() => setTilt({ rx: 0, ry: 0 })}
@@ -137,35 +206,38 @@ function TiltProjectCard({
       transition={{ type: "spring", stiffness: 260, damping: 22 }}
       style={{ transformPerspective: 900 }}
     >
-      <div className="project-top">
-        <span className="project-meta">
-          {project.layout === "wide" ? `${project.repo} / ${project.status}` : project.status}
-        </span>
-        {project.layout === "compact" && <ProjectArt art={project.art} />}
-      </div>
+      {!isWide && (project.art === "prism" || project.art === "pond") && (
+        <CompactCornerArt art={project.art} />
+      )}
 
-      <div className="project-body">
-        <div>
+      <div className="project-main">
+        <div className="project-stack">
+          <span className="project-meta">
+            {isWide ? `${project.repo} / ${project.status}` : project.status}
+          </span>
           <h3 className="project-title">{project.title}</h3>
           {project.subtitle && <p className="project-sub">{project.subtitle}</p>}
           <p className="project-desc">{project.summary}</p>
         </div>
-        {project.layout === "wide" && <ProjectArt art={project.art} />}
+
+        <div className="project-foot">
+          <div className="tag-row">
+            {project.tags.slice(0, 4).map((tag) => (
+              <span key={tag} className="tag-chip">
+                {tag}
+              </span>
+            ))}
+          </div>
+          <span className="project-cta">
+            <span>{stars > 0 ? `Star ${stars}` : "Details"}</span>
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </span>
+        </div>
       </div>
 
-      <div className="project-foot">
-        <div className="tag-row">
-          {project.tags.slice(0, 4).map((tag) => (
-            <span key={tag} className="tag-chip">
-              {tag}
-            </span>
-          ))}
-        </div>
-        <span className="project-cta">
-          <span>{stars > 0 ? `Star ${stars} / Details` : "Case study"}</span>
-          <ArrowUpRight size={14} aria-hidden="true" />
-        </span>
-      </div>
+      {isWide && (project.art === "waveform" || project.art === "mesh") && (
+        <WideVisualPanel art={project.art} />
+      )}
     </motion.button>
   );
 }
@@ -190,7 +262,7 @@ export function FeaturedWork({
           <span className="section-index">01</span>
           <h2 className="section-title">Selected Work</h2>
         </div>
-        <span className="section-note">Click any card to open technical dossier</span>
+        <span className="section-note">Public &amp; private projects</span>
       </div>
 
       <div className="filter-bar" role="tablist" aria-label="Filter projects by discipline">

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowDownRight, Gamepad2, Move } from "lucide-react";
+import { ArrowDownRight, Gamepad2 } from "lucide-react";
 import { DISCIPLINES, type DisciplineKey } from "../data/portfolioContent";
 import { ThreeSkylineCanvas } from "./ThreeSkylineCanvas";
 
@@ -53,8 +53,8 @@ export function HeroScene({
     <section id="top" ref={sectionRef} className="shell hero-wrap">
       <div className="hero-frame">
         <div className="hero-topbar">
-          <span>ValentinusMarvel / Interactive Portfolio 2026</span>
-          <span>{totalContributions.toLocaleString()} yearly contributions</span>
+          <span>@ValentinusMarvel</span>
+          <span>{totalContributions.toLocaleString()} contributions this year</span>
         </div>
 
         <div className="hero-grid">
@@ -77,10 +77,6 @@ export function HeroScene({
               style={{ y: titleY, opacity: titleOpacity }}
             >
               <h1 className="hero-name">Valentinus Marvel</h1>
-              <div className="hero-hint">
-                <Move size={13} aria-hidden="true" />
-                <span>Move pointer or scroll to shift 3D commit skyline</span>
-              </div>
             </motion.div>
 
             <div className="hero-footer-strip">

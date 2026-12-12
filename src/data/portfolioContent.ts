@@ -67,7 +67,7 @@ export const FEATURED_PROJECTS: ProjectCaseStudy[] = [
     ctaLabel: "Open repository",
     summary:
       "Deep learning (LSTM) keystroke authentication combining Federated Learning, Differential Privacy, and adversarial privacy defense evaluation.",
-    tags: ["Python", "PyTorch", "LSTM", "Federated Learning", "DP"],
+    tags: ["Python", "PyTorch", "LSTM", "Fed. Learning", "DP"],
     problem:
       "Behavioral biometrics capture sensitive user typing signatures. Centralizing raw keystroke timings exposes users to gradient reconstruction and Membership Inference Attacks (MIA).",
     architecture: [
@@ -169,7 +169,7 @@ export const ARCHIVE_REPOS: ArchiveRepo[] = [
   },
   {
     repo: "ValentinusMarvel",
-    description: "Zero-dependency Python Swiss Editorial SVG engine with 4-layer CSS parallax & strict-grid 53x7 snake.",
+    description: "Automated GitHub profile generator built with Python SVG pipelines and GitHub Actions.",
     language: "Python / SVG / Actions",
     url: "https://github.com/ValentinusMarvel/ValentinusMarvel",
   },

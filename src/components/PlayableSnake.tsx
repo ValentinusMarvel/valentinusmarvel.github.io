@@ -146,7 +146,7 @@ export function PlayableSnake({ gridCells, gridWeeks, maxDay, theme }: PlayableS
   const [running, setRunning] = useState(true);
   const [speedMs, setSpeedMs] = useState(110);
   const [eatenCount, setEatenCount] = useState(0);
-  const [statusMsg, setStatusMsg] = useState("Auto-pilot BFS eating real 53x7 commits");
+  const [statusMsg, setStatusMsg] = useState("Auto-playing across commit history");
 
   const bodyRef = useRef<Pt[]>([
     { c: 0, r: 0 },
@@ -180,8 +180,8 @@ export function PlayableSnake({ gridCells, gridWeeks, maxDay, theme }: PlayableS
       const activeMode = nextMode ?? mode;
       setStatusMsg(
         activeMode === "auto"
-          ? "Auto-pilot BFS eating real 53x7 commits"
-          : "Manual mode: use Arrow keys, WASD, or D-pad"
+          ? "Auto-playing across commit history"
+          : "Use Arrow keys, WASD, or D-pad"
       );
     },
     [initialCounts, mode]
@@ -195,7 +195,7 @@ export function PlayableSnake({ gridCells, gridWeeks, maxDay, theme }: PlayableS
       queuedDirRef.current = { dc, dr };
       if (mode !== "manual") {
         setMode("manual");
-        setStatusMsg("Manual control active (strict anti-U-turn)");
+        setStatusMsg("Manual control");
       }
       if (!running) setRunning(true);
     },
@@ -344,7 +344,7 @@ export function PlayableSnake({ gridCells, gridWeeks, maxDay, theme }: PlayableS
           bodySet.has(keyOf(cand.c, cand.r))
         ) {
           setRunning(false);
-          setStatusMsg("Arena wall or self-collision hit. Press Reset to play again.");
+          setStatusMsg("Game over. Press Reset to play again.");
           drawFrame();
           return;
         }
@@ -384,9 +384,9 @@ export function PlayableSnake({ gridCells, gridWeeks, maxDay, theme }: PlayableS
         <div className="section-title-group">
           <span className="section-swatch" aria-hidden="true" />
           <span className="section-index">04</span>
-          <h2 className="section-title">Playable Strict-Grid Snake</h2>
+          <h2 className="section-title">Contribution Snake</h2>
         </div>
-        <span className="section-note">Real 53x7 contribution matrix with zero self-collision</span>
+        <span className="section-note">Built from real GitHub activity</span>
       </div>
 
       <div className="snake-console">
@@ -398,11 +398,11 @@ export function PlayableSnake({ gridCells, gridWeeks, maxDay, theme }: PlayableS
               onClick={() => {
                 setMode("auto");
                 setRunning(true);
-                setStatusMsg("Auto-pilot BFS eating real 53x7 commits");
+                setStatusMsg("Auto-playing across commit history");
               }}
             >
               <Bot size={14} aria-hidden="true" />
-              <span>Auto BFS</span>
+              <span>Auto</span>
             </button>
             <button
               type="button"
@@ -410,11 +410,11 @@ export function PlayableSnake({ gridCells, gridWeeks, maxDay, theme }: PlayableS
               onClick={() => {
                 setMode("manual");
                 setRunning(true);
-                setStatusMsg("Manual mode: use Arrow keys, WASD, or D-pad");
+                setStatusMsg("Use Arrow keys, WASD, or D-pad");
               }}
             >
               <Gamepad2 size={14} aria-hidden="true" />
-              <span>Play Manual</span>
+              <span>Play</span>
             </button>
             <button
               type="button"

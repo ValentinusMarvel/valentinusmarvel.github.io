@@ -75,9 +75,9 @@ export function ConnectFooter() {
         <div className="section-title-group">
           <span className="section-swatch" aria-hidden="true" />
           <span className="section-index">05</span>
-          <h2 className="section-title">Connect &amp; Channels</h2>
+          <h2 className="section-title">Connect</h2>
         </div>
-        <span className="section-note">Direct verified links, magnetic hover</span>
+        <span className="section-note">Open for collaboration</span>
       </div>
 
       <div className="connect-grid">
@@ -115,7 +115,7 @@ export function ConnectFooter() {
       </div>
 
       <div className="colophon">
-        <span>Valentinus Marvel / Swiss Editorial Pop-Ink Portfolio</span>
+        <span>&copy; 2026 Valentinus Marvel</span>
         <a href="#top" className="nav-link">
           Back to top
         </a>

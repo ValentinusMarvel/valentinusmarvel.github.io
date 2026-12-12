@@ -22,9 +22,9 @@ export function TechStack() {
         <div className="section-title-group">
           <span className="section-swatch" aria-hidden="true" />
           <span className="section-index">02</span>
-          <h2 className="section-title">Tech Stack Specimen</h2>
+          <h2 className="section-title">Tech Stack</h2>
         </div>
-        <span className="section-note">Select a row to highlight, or drag stickers on the board</span>
+        <span className="section-note">Languages, frameworks &amp; engines</span>
       </div>
 
       <div className="stack-frame">
@@ -57,7 +57,7 @@ export function TechStack() {
 
         <div ref={boardRef} className="sticker-board">
           <div className="sticker-head">
-            <span>Draggable craft stickers</span>
+            <span>Core tools</span>
             <button
               type="button"
               className="sticker-reset"
