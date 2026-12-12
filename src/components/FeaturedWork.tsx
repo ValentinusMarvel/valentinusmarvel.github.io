@@ -25,38 +25,94 @@ const FILTERS: { key: DisciplineKey; label: string }[] = [
 
 function WideVisualPanel({ art }: { art: "waveform" | "mesh" }) {
   if (art === "waveform") {
-    const bars = [24, 46, 32, 68, 42, 84, 52, 30, 62, 38, 50, 26];
+    // Mathematically locked data points: every stem terminates exactly at its curve vertex
+    const pts: [number, number][] = [
+      [10, 88],
+      [28, 72],
+      [46, 78],
+      [64, 44],
+      [82, 64],
+      [100, 28],
+      [118, 56],
+      [136, 74],
+      [154, 46],
+      [172, 68],
+      [190, 84],
+    ];
+    const peaks = new Set([3, 5, 8]);
+
+    // Build smooth monotone-like cubic Bezier spline passing exactly through every point
+    let curveD = `M ${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 0; i < pts.length - 1; i += 1) {
+      const [x1, y1] = pts[i];
+      const [x2, y2] = pts[i + 1];
+      const midX = (x1 + x2) / 2;
+      curveD += ` C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`;
+    }
+    const areaD = `${curveD} L ${pts[pts.length - 1][0]} 104 L ${pts[0][0]} 104 Z`;
+
     return (
       <div className="project-visual-pane" aria-hidden="true">
         <div className="pane-head">
           <span>SIGNAL / DP</span>
           <span>LSTM</span>
         </div>
-        <svg viewBox="0 0 200 120" className="pane-svg">
-          <line x1="0" y1="30" x2="200" y2="30" stroke="currentColor" strokeOpacity="0.14" strokeDasharray="3 4" />
-          <line x1="0" y1="68" x2="200" y2="68" stroke="currentColor" strokeOpacity="0.14" strokeDasharray="3 4" />
-          <line x1="0" y1="106" x2="200" y2="106" stroke="currentColor" strokeOpacity="0.35" />
-          {bars.map((h, i) => {
-            const hi = i === 3 || i === 5 || i === 8;
+        <svg viewBox="0 0 200 116" className="pane-svg">
+          <defs>
+            <linearGradient id="bio-wave-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="var(--crimson)" stopOpacity="0.28" />
+              <stop offset="100%" stopColor="var(--crimson)" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+
+          {/* Clean architectural reference grid */}
+          <line x1="6" y1="32" x2="194" y2="32" stroke="currentColor" strokeOpacity="0.1" strokeDasharray="2 4" />
+          <line x1="6" y1="68" x2="194" y2="68" stroke="currentColor" strokeOpacity="0.1" strokeDasharray="2 4" />
+          <line x1="6" y1="104" x2="194" y2="104" stroke="currentColor" strokeOpacity="0.32" strokeWidth="1" />
+
+          {/* Seamless gradient area under curve */}
+          <path d={areaD} fill="url(#bio-wave-fill)" />
+
+          {/* Precision stems locked strictly from baseline to curve points */}
+          {pts.map(([x, y], i) => {
+            const isPeak = peaks.has(i);
             return (
-              <rect
+              <line
                 key={i}
-                x={8 + i * 15.8}
-                y={106 - h}
-                width="9.5"
-                height={h}
-                fill={hi ? "var(--crimson)" : "currentColor"}
-                fillOpacity={hi ? 1 : 0.32}
+                x1={x}
+                y1={104}
+                x2={x}
+                y2={y}
+                stroke={isPeak ? "var(--crimson)" : "currentColor"}
+                strokeOpacity={isPeak ? 0.65 : 0.22}
+                strokeWidth={isPeak ? 1.8 : 1.2}
               />
             );
           })}
+
+          {/* Continuous smooth waveform stroke */}
           <path
-            d="M 8 86 Q 54 34, 92 22 T 192 78"
+            d={curveD}
             fill="none"
             stroke="var(--crimson)"
-            strokeWidth="1.6"
-            strokeDasharray="4 3"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
+
+          {/* Nodes strictly seated on the waveform */}
+          {pts.map(([x, y], i) => {
+            const isPeak = peaks.has(i);
+            if (isPeak) {
+              return (
+                <g key={`n-${i}`}>
+                  <circle cx={x} cy={y} r="4.8" fill="var(--crimson)" fillOpacity="0.22" />
+                  <circle cx={x} cy={y} r="2.6" fill="var(--crimson)" />
+                </g>
+              );
+            }
+            return <circle key={`n-${i}`} cx={x} cy={y} r="1.7" fill="currentColor" fillOpacity="0.5" />;
+          })}
         </svg>
         <div className="pane-foot">
           <span>FL + DP</span>
@@ -72,42 +128,67 @@ function WideVisualPanel({ art }: { art: "waveform" | "mesh" }) {
         <span>TOPOLOGY</span>
         <span>DOCKER</span>
       </div>
-      <svg viewBox="0 0 200 120" className="pane-svg">
-        {/* Orthogonal architectural service bus strictly between box edges */}
+      <svg viewBox="0 0 200 116" className="pane-svg">
+        {/* 4 dedicated non-overlapping rounded orthogonal routes meeting cleanly at center hub (100, 58) */}
         <path
-          d="M 78 33 H 100 V 89 H 78 M 100 89 H 122"
+          d="M 76 30 H 95 Q 100 30 100 35 V 53"
+          fill="none"
+          stroke="var(--jade)"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
+        <path
+          d="M 124 30 H 105 Q 100 30 100 35 V 53"
+          fill="none"
+          stroke="var(--jade)"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
+        <path
+          d="M 76 86 H 95 Q 100 86 100 81 V 63"
           fill="none"
           stroke="currentColor"
           strokeOpacity="0.45"
           strokeWidth="1.4"
+          strokeLinecap="round"
         />
-        <line
-          x1="78"
-          y1="33"
-          x2="122"
-          y2="33"
-          stroke="var(--jade)"
-          strokeWidth="1.6"
-          strokeDasharray="3 3"
+        <path
+          d="M 124 86 H 105 Q 100 86 100 81 V 63"
+          fill="none"
+          stroke="currentColor"
+          strokeOpacity="0.45"
+          strokeWidth="1.4"
+          strokeLinecap="round"
         />
 
-        <rect x="14" y="20" width="64" height="26" fill="var(--jade)" />
-        <text x="46" y="37" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="var(--jade-fg)" fontFamily="var(--font-mono)">
+        {/* Central bus hub junction */}
+        <circle cx="100" cy="58" r="5" fill="var(--jade)" />
+        <circle cx="100" cy="58" r="2" fill="var(--paper)" />
+
+        {/* Clean edge port connectors */}
+        <circle cx="76" cy="30" r="2.2" fill="var(--jade)" />
+        <circle cx="124" cy="30" r="2.2" fill="var(--jade)" />
+        <circle cx="76" cy="86" r="2" fill="currentColor" fillOpacity="0.55" />
+        <circle cx="124" cy="86" r="2" fill="currentColor" fillOpacity="0.55" />
+
+        {/* 4 symmetrical architectural service blocks */}
+        <rect x="10" y="17" width="66" height="26" rx="1.5" fill="var(--jade)" />
+        <text x="43" y="33.5" textAnchor="middle" fontSize="9.2" fontWeight="700" fill="var(--jade-fg)" fontFamily="var(--font-mono)">
           WS GATE
         </text>
 
-        <rect x="122" y="20" width="64" height="26" fill="currentColor" fillOpacity="0.12" stroke="currentColor" strokeWidth="1.2" />
-        <text x="154" y="37" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="currentColor" fontFamily="var(--font-mono)">
+        <rect x="124" y="17" width="66" height="26" rx="1.5" fill="currentColor" fillOpacity="0.08" stroke="currentColor" strokeOpacity="0.7" strokeWidth="1.2" />
+        <text x="157" y="33.5" textAnchor="middle" fontSize="9.2" fontWeight="700" fill="currentColor" fontFamily="var(--font-mono)">
           ARENA JS
         </text>
 
-        <rect x="14" y="76" width="64" height="26" fill="currentColor" fillOpacity="0.12" stroke="currentColor" strokeWidth="1.2" />
-        <text x="46" y="93" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="currentColor" fontFamily="var(--font-mono)">
+        <rect x="10" y="73" width="66" height="26" rx="1.5" fill="currentColor" fillOpacity="0.08" stroke="currentColor" strokeOpacity="0.7" strokeWidth="1.2" />
+        <text x="43" y="89.5" textAnchor="middle" fontSize="9.2" fontWeight="700" fill="currentColor" fontFamily="var(--font-mono)">
           JAVA SVC
         </text>
 
-        <rect x="122" y="76" width="64" height="26" fill="none" stroke="var(--jade)" strokeWidth="1.5" />
-        <text x="154" y="93" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="var(--jade)" fontFamily="var(--font-mono)">
+        <rect x="124" y="73" width="66" height="26" rx="1.5" fill="none" stroke="var(--jade)" strokeWidth="1.4" />
+        <text x="157" y="89.5" textAnchor="middle" fontSize="9.2" fontWeight="700" fill="var(--jade)" fontFamily="var(--font-mono)">
           STATE
         </text>
       </svg>
@@ -122,46 +203,66 @@ function WideVisualPanel({ art }: { art: "waveform" | "mesh" }) {
 function CompactCornerArt({ art }: { art: "prism" | "pond" }) {
   if (art === "prism") {
     return (
-      <svg viewBox="0 0 140 140" className="compact-corner-art" aria-hidden="true">
+      <svg viewBox="0 0 88 88" className="compact-corner-art" aria-hidden="true">
+        {/* 3-tone architectural isometric cube strictly inside safe viewBox [8..80] */}
+        {/* Top face */}
+        <polygon points="44,8 78,26 44,44 10,26" fill="currentColor" fillOpacity="0.2" />
+        {/* Left face */}
+        <polygon points="10,26 44,44 44,80 10,62" fill="currentColor" fillOpacity="0.1" />
+        {/* Right face */}
+        <polygon points="44,44 78,26 78,62 44,80" fill="currentColor" fillOpacity="0.04" />
+        {/* Crisp outer & inner architectural edges */}
         <polygon
-          points="84,8 134,36 134,94 84,122 34,94 34,36"
-          fill="currentColor"
-          fillOpacity="0.08"
+          points="44,8 78,26 78,62 44,80 10,62 10,26"
+          fill="none"
           stroke="currentColor"
-          strokeOpacity="0.45"
-          strokeWidth="1.3"
+          strokeOpacity="0.72"
+          strokeWidth="1.35"
+          strokeLinejoin="round"
         />
-        <polyline points="34,36 84,65 134,36" fill="none" stroke="currentColor" strokeOpacity="0.4" strokeWidth="1.2" />
-        <line x1="84" y1="65" x2="84" y2="122" stroke="currentColor" strokeOpacity="0.4" strokeWidth="1.2" />
-        <polygon
-          points="84,26 114,44 84,62 54,44"
-          fill="currentColor"
-          fillOpacity="0.18"
+        <polyline
+          points="10,26 44,44 78,26"
+          fill="none"
           stroke="currentColor"
           strokeOpacity="0.65"
-          strokeDasharray="3 2"
+          strokeWidth="1.2"
+          strokeLinejoin="round"
         />
+        <line x1="44" y1="44" x2="44" y2="80" stroke="currentColor" strokeOpacity="0.65" strokeWidth="1.2" />
+        {/* Inner dissection cross-section plane */}
+        <polygon
+          points="44,18 62,27.5 44,37 26,27.5"
+          fill="currentColor"
+          fillOpacity="0.22"
+          stroke="currentColor"
+          strokeOpacity="0.88"
+          strokeWidth="1"
+          strokeDasharray="2.5 2"
+          strokeLinejoin="round"
+        />
+        <circle cx="44" cy="44" r="2.2" fill="currentColor" fillOpacity="0.9" />
       </svg>
     );
   }
 
   const cells: { r: number; c: number; lvl: number }[] = [];
-  for (let r = 0; r < 5; r += 1) {
-    for (let c = 0; c < 5; c += 1) {
-      if (c + (4 - r) < 3) continue;
-      const lvl = (r + c) % 3 === 0 ? 0.45 : (r === 1 && c === 3) ? 0.72 : 0.14;
+  for (let r = 0; r < 4; r += 1) {
+    for (let c = 0; c < 4; c += 1) {
+      if (c + (3 - r) < 2) continue;
+      const lvl = (r === 1 && c === 2) ? 0.72 : (r + c) % 2 === 0 ? 0.38 : 0.16;
       cells.push({ r, c, lvl });
     }
   }
   return (
-    <svg viewBox="0 0 110 110" className="compact-corner-art" aria-hidden="true">
+    <svg viewBox="0 0 80 80" className="compact-corner-art" aria-hidden="true">
       {cells.map((cell, idx) => (
         <rect
           key={idx}
-          x={cell.c * 21 + 4}
-          y={cell.r * 21 + 4}
-          width="17"
-          height="17"
+          x={cell.c * 19 + 4}
+          y={cell.r * 19 + 4}
+          width="15"
+          height="15"
+          rx="1.5"
           fill="currentColor"
           fillOpacity={cell.lvl}
         />

@@ -608,10 +608,10 @@ p {
 
 .compact-corner-art {
   position: absolute;
-  top: -6px;
-  right: -6px;
-  width: 122px;
-  height: 122px;
+  top: 16px;
+  right: 18px;
+  width: 72px;
+  height: 72px;
   z-index: 1;
   pointer-events: none;
 }
