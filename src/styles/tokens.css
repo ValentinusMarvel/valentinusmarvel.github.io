@@ -1,0 +1,114 @@
+:root {
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  --page-bg: #ebe7de;
+  --paper: #f4f1ea;
+  --paper-alt: #eae5da;
+  --ink: #141413;
+  --ink-sub: #4a4944;
+  --ink-muted: #6c6860;
+  --rule: #141413;
+  --rule-soft: #cfc9bc;
+
+  --invert-bg: #141413;
+  --invert-fg: #f4f1ea;
+  --invert-sub: #b8b3a8;
+  --invert-rule: #2e2d2a;
+
+  --crimson: #d93829;
+  --crimson-fg: #faf8f4;
+  --crimson-sub: #fcdad6;
+
+  --cobalt: #2352c4;
+  --cobalt-fg: #faf8f4;
+  --cobalt-sub: #d6e3ff;
+
+  --ochre: #e29e1b;
+  --ochre-fg: #141413;
+  --ochre-sub: #473106;
+
+  --jade: #0f766e;
+  --jade-fg: #faf8f4;
+  --jade-sub: #ccfbf1;
+
+  --bar-normal: #252422;
+  --bar-zero: #dcd6c9;
+
+  --snake-empty: #e3ddd1;
+  --snake-lvl1: #e8b954;
+  --snake-lvl2: #4a7ae6;
+  --snake-lvl3: #169087;
+  --snake-lvl4: #d93829;
+  --snake-head: #141413;
+  --snake-eye: #f4f1ea;
+
+  --lang-cs: #0f766e;
+  --lang-py: #d93829;
+  --lang-ts: #2352c4;
+  --lang-php: #6d4c9e;
+  --lang-js: #d9910f;
+  --lang-css: #3a7ca5;
+  --lang-java: #c45b28;
+  --lang-shader: #9e3b6e;
+
+  --shadow-offset: 4px 4px 0px #141413;
+  --radius-sharp: 2px;
+  --border-w: 1.5px;
+  --max-w: 1120px;
+}
+
+[data-theme="dark"] {
+  --page-bg: #0c0d10;
+  --paper: #15161a;
+  --paper-alt: #1d1f25;
+  --ink: #f2efe9;
+  --ink-sub: #b8b4ab;
+  --ink-muted: #8a867e;
+  --rule: #3a3d47;
+  --rule-soft: #282a33;
+
+  --invert-bg: #f2efe9;
+  --invert-fg: #141413;
+  --invert-sub: #4a4944;
+  --invert-rule: #d4cfc4;
+
+  --crimson: #e84535;
+  --crimson-fg: #ffffff;
+  --crimson-sub: #ffdad6;
+
+  --cobalt: #3668e8;
+  --cobalt-fg: #ffffff;
+  --cobalt-sub: #dbe7ff;
+
+  --ochre: #e8aa24;
+  --ochre-fg: #141413;
+  --ochre-sub: #453105;
+
+  --jade: #159a8e;
+  --jade-fg: #0c1514;
+  --jade-sub: #0e3632;
+
+  --bar-normal: #9a968d;
+  --bar-zero: #252731;
+
+  --snake-empty: #22252e;
+  --snake-lvl1: #e8aa24;
+  --snake-lvl2: #4d7ef2;
+  --snake-lvl3: #1bb3a5;
+  --snake-lvl4: #f15b4c;
+  --snake-head: #f2efe9;
+  --snake-eye: #141413;
+
+  --lang-cs: #2cc5b6;
+  --lang-py: #f15b4c;
+  --lang-ts: #5e8bff;
+  --lang-php: #a78bfa;
+  --lang-js: #f0b83a;
+  --lang-css: #60a5fa;
+  --lang-java: #fb8c50;
+  --lang-shader: #e879a9;
+
+  --shadow-offset: 4px 4px 0px #000000;
+}
