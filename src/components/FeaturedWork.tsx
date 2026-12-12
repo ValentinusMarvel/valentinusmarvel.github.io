@@ -23,267 +23,274 @@ const FILTERS: { key: DisciplineKey; label: string }[] = [
   { key: "distributed", label: "Distributed" },
 ];
 
-function WideVisualPanel({ art }: { art: "waveform" | "mesh" }) {
-  if (art === "waveform") {
-    // Mathematically locked data points: every stem terminates exactly at its curve vertex
-    const pts: [number, number][] = [
-      [10, 88],
-      [28, 72],
-      [46, 78],
-      [64, 44],
-      [82, 64],
-      [100, 28],
-      [118, 56],
-      [136, 74],
-      [154, 46],
-      [172, 68],
-      [190, 84],
-    ];
-    const peaks = new Set([3, 5, 8]);
+function BiometricWaveformSvg() {
+  const pts: [number, number][] = [
+    [10, 88],
+    [28, 72],
+    [46, 78],
+    [64, 44],
+    [82, 64],
+    [100, 28],
+    [118, 56],
+    [136, 74],
+    [154, 46],
+    [172, 68],
+    [190, 84],
+  ];
+  const peaks = new Set([3, 5, 8]);
 
-    // Build smooth monotone-like cubic Bezier spline passing exactly through every point
-    let curveD = `M ${pts[0][0]} ${pts[0][1]}`;
-    for (let i = 0; i < pts.length - 1; i += 1) {
-      const [x1, y1] = pts[i];
-      const [x2, y2] = pts[i + 1];
-      const midX = (x1 + x2) / 2;
-      curveD += ` C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`;
-    }
-    const areaD = `${curveD} L ${pts[pts.length - 1][0]} 104 L ${pts[0][0]} 104 Z`;
-
-    return (
-      <div className="project-visual-pane" aria-hidden="true">
-        <div className="pane-head">
-          <span>SIGNAL / DP</span>
-          <span>LSTM</span>
-        </div>
-        <svg viewBox="0 0 200 116" className="pane-svg">
-          <defs>
-            <linearGradient id="bio-wave-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="var(--crimson)" stopOpacity="0.28" />
-              <stop offset="100%" stopColor="var(--crimson)" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-
-          {/* Clean architectural reference grid */}
-          <line x1="6" y1="32" x2="194" y2="32" stroke="currentColor" strokeOpacity="0.1" strokeDasharray="2 4" />
-          <line x1="6" y1="68" x2="194" y2="68" stroke="currentColor" strokeOpacity="0.1" strokeDasharray="2 4" />
-          <line x1="6" y1="104" x2="194" y2="104" stroke="currentColor" strokeOpacity="0.32" strokeWidth="1" />
-
-          {/* Seamless gradient area under curve */}
-          <path d={areaD} fill="url(#bio-wave-fill)" />
-
-          {/* Precision stems locked strictly from baseline to curve points */}
-          {pts.map(([x, y], i) => {
-            const isPeak = peaks.has(i);
-            return (
-              <line
-                key={i}
-                x1={x}
-                y1={104}
-                x2={x}
-                y2={y}
-                stroke={isPeak ? "var(--crimson)" : "currentColor"}
-                strokeOpacity={isPeak ? 0.65 : 0.22}
-                strokeWidth={isPeak ? 1.8 : 1.2}
-              />
-            );
-          })}
-
-          {/* Continuous smooth waveform stroke */}
-          <path
-            d={curveD}
-            fill="none"
-            stroke="var(--crimson)"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-
-          {/* Nodes strictly seated on the waveform */}
-          {pts.map(([x, y], i) => {
-            const isPeak = peaks.has(i);
-            if (isPeak) {
-              return (
-                <g key={`n-${i}`}>
-                  <circle cx={x} cy={y} r="4.8" fill="var(--crimson)" fillOpacity="0.22" />
-                  <circle cx={x} cy={y} r="2.6" fill="var(--crimson)" />
-                </g>
-              );
-            }
-            return <circle key={`n-${i}`} cx={x} cy={y} r="1.7" fill="currentColor" fillOpacity="0.5" />;
-          })}
-        </svg>
-        <div className="pane-foot">
-          <span>FL + DP</span>
-          <span>MIA EVAL</span>
-        </div>
-      </div>
-    );
+  let curveD = `M ${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 0; i < pts.length - 1; i += 1) {
+    const [x1, y1] = pts[i];
+    const [x2, y2] = pts[i + 1];
+    const midX = (x1 + x2) / 2;
+    curveD += ` C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`;
   }
+  const areaD = `${curveD} L ${pts[pts.length - 1][0]} 104 L ${pts[0][0]} 104 Z`;
+
+  return (
+    <svg viewBox="0 0 200 116" className="pane-svg">
+      <defs>
+        <linearGradient id="bio-wave-fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="var(--crimson)" stopOpacity="0.28" />
+          <stop offset="100%" stopColor="var(--crimson)" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <line x1="6" y1="32" x2="194" y2="32" stroke="currentColor" strokeOpacity="0.1" strokeDasharray="2 4" />
+      <line x1="6" y1="68" x2="194" y2="68" stroke="currentColor" strokeOpacity="0.1" strokeDasharray="2 4" />
+      <line x1="6" y1="104" x2="194" y2="104" stroke="currentColor" strokeOpacity="0.32" strokeWidth="1" />
+      <path d={areaD} fill="url(#bio-wave-fill)" />
+      {pts.map(([x, y], i) => {
+        const isPeak = peaks.has(i);
+        return (
+          <line
+            key={i}
+            x1={x}
+            y1={104}
+            x2={x}
+            y2={y}
+            stroke={isPeak ? "var(--crimson)" : "currentColor"}
+            strokeOpacity={isPeak ? 0.65 : 0.22}
+            strokeWidth={isPeak ? 1.8 : 1.2}
+          />
+        );
+      })}
+      <path d={curveD} fill="none" stroke="var(--crimson)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      {pts.map(([x, y], i) =>
+        peaks.has(i) ? (
+          <g key={`n-${i}`}>
+            <circle cx={x} cy={y} r="4.8" fill="var(--crimson)" fillOpacity="0.22" />
+            <circle cx={x} cy={y} r="2.6" fill="var(--crimson)" />
+          </g>
+        ) : (
+          <circle key={`n-${i}`} cx={x} cy={y} r="1.7" fill="currentColor" fillOpacity="0.5" />
+        )
+      )}
+    </svg>
+  );
+}
+
+function TopologyBusSvg() {
+  return (
+    <svg viewBox="0 0 200 116" className="pane-svg">
+      <path d="M 76 30 H 95 Q 100 30 100 35 V 53" fill="none" stroke="var(--jade)" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M 124 30 H 105 Q 100 30 100 35 V 53" fill="none" stroke="var(--jade)" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M 76 86 H 95 Q 100 86 100 81 V 63" fill="none" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M 124 86 H 105 Q 100 86 100 81 V 63" fill="none" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1.4" strokeLinecap="round" />
+      <circle cx="100" cy="58" r="5" fill="var(--jade)" />
+      <circle cx="100" cy="58" r="2" fill="var(--paper)" />
+      <circle cx="76" cy="30" r="2.2" fill="var(--jade)" />
+      <circle cx="124" cy="30" r="2.2" fill="var(--jade)" />
+      <circle cx="76" cy="86" r="2" fill="currentColor" fillOpacity="0.55" />
+      <circle cx="124" cy="86" r="2" fill="currentColor" fillOpacity="0.55" />
+      <rect x="10" y="17" width="66" height="26" rx="1.5" fill="var(--jade)" />
+      <text x="43" y="33.5" textAnchor="middle" fontSize="9.2" fontWeight="700" fill="var(--jade-fg)" fontFamily="var(--font-mono)">
+        WS GATE
+      </text>
+      <rect x="124" y="17" width="66" height="26" rx="1.5" fill="currentColor" fillOpacity="0.08" stroke="currentColor" strokeOpacity="0.7" strokeWidth="1.2" />
+      <text x="157" y="33.5" textAnchor="middle" fontSize="9.2" fontWeight="700" fill="currentColor" fontFamily="var(--font-mono)">
+        ARENA JS
+      </text>
+      <rect x="10" y="73" width="66" height="26" rx="1.5" fill="currentColor" fillOpacity="0.08" stroke="currentColor" strokeOpacity="0.7" strokeWidth="1.2" />
+      <text x="43" y="89.5" textAnchor="middle" fontSize="9.2" fontWeight="700" fill="currentColor" fontFamily="var(--font-mono)">
+        JAVA SVC
+      </text>
+      <rect x="124" y="73" width="66" height="26" rx="1.5" fill="none" stroke="var(--jade)" strokeWidth="1.4" />
+      <text x="157" y="89.5" textAnchor="middle" fontSize="9.2" fontWeight="700" fill="var(--jade)" fontFamily="var(--font-mono)">
+        STATE
+      </text>
+    </svg>
+  );
+}
+
+function SpatialDissectionSvg({ wide = false }: { wide?: boolean }) {
+  return (
+    <svg viewBox={wide ? "0 0 200 124" : "0 0 126 140"} className={wide ? "pane-svg" : "compact-art-svg"}>
+      <g transform={wide ? "translate(34, 4)" : "translate(0, 6)"}>
+        {/* Subtle concentric spatial scan arc & coordinate crosshair */}
+        <ellipse
+          cx="64"
+          cy="108"
+          rx="48"
+          ry="14"
+          fill="currentColor"
+          fillOpacity="0.08"
+          stroke="currentColor"
+          strokeOpacity="0.32"
+          strokeWidth="1"
+          strokeDasharray="3 3"
+        />
+        <line x1="64" y1="8" x2="64" y2="118" stroke="currentColor" strokeOpacity="0.38" strokeWidth="1" strokeDasharray="2 3" />
+
+        {/* Outer exploded architectural wireframe volume */}
+        <polygon points="64,14 106,36 106,86 64,108 22,86 22,36" fill="currentColor" fillOpacity="0.06" stroke="currentColor" strokeOpacity="0.52" strokeWidth="1.2" strokeLinejoin="round" />
+        <polyline points="22,36 64,58 106,36" fill="none" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1" />
+
+        {/* Exploded Slice 3 (Lower axial plane) */}
+        <polygon points="64,70 94,85 64,100 34,85" fill="currentColor" fillOpacity="0.14" stroke="currentColor" strokeOpacity="0.6" strokeWidth="1.1" strokeLinejoin="round" />
+
+        {/* Exploded Slice 2 (Middle active dissection layer) */}
+        <polygon points="64,46 96,62 64,78 32,62" fill="currentColor" fillOpacity="0.26" stroke="currentColor" strokeOpacity="0.92" strokeWidth="1.35" strokeLinejoin="round" />
+        <polygon points="64,53 79,61 64,69 49,61" fill="currentColor" fillOpacity="0.28" stroke="currentColor" strokeOpacity="0.9" strokeWidth="0.95" strokeDasharray="2 2" />
+
+        {/* Exploded Slice 1 (Upper cap slice) */}
+        <polygon points="64,22 92,36 64,50 36,36" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeOpacity="0.72" strokeWidth="1.15" strokeLinejoin="round" />
+
+        {/* Axis node markers & crisp layer callouts */}
+        <circle cx="64" cy="36" r="2.2" fill="currentColor" />
+        <circle cx="64" cy="62" r="2.8" fill="currentColor" />
+        <circle cx="64" cy="85" r="2.2" fill="currentColor" />
+
+        <line x1="96" y1="62" x2="112" y2="62" stroke="currentColor" strokeOpacity="0.65" strokeWidth="1" />
+        <text x="115" y="65" fontSize="8" fontWeight="700" fill="currentColor" fillOpacity="0.88" fontFamily="var(--font-mono)">
+          L2
+        </text>
+        <line x1="92" y1="36" x2="112" y2="36" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1" />
+        <text x="115" y="39" fontSize="8" fontWeight="600" fill="currentColor" fillOpacity="0.68" fontFamily="var(--font-mono)">
+          L1
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+function PondSimulationSvg({ wide = false }: { wide?: boolean }) {
+  // 5x4 pond basin grid with depth shading, HLSL ripple curves, and mini sim gauges
+  const depthMap = [
+    [0.12, 0.22, 0.34, 0.26, 0.14],
+    [0.2, 0.42, 0.62, 0.48, 0.22],
+    [0.18, 0.38, 0.56, 0.68, 0.3],
+    [0.12, 0.24, 0.32, 0.26, 0.14],
+  ];
+
+  return (
+    <svg viewBox={wide ? "0 0 200 124" : "0 0 126 140"} className={wide ? "pane-svg" : "compact-art-svg"}>
+      <g transform={wide ? "translate(32, 4)" : "translate(2, 6)"}>
+        {/* Pond basin frame */}
+        <rect x="4" y="6" width="114" height="88" rx="2" fill="currentColor" fillOpacity="0.06" stroke="currentColor" strokeOpacity="0.38" strokeWidth="1.2" />
+
+        {/* Depth tile grid */}
+        {depthMap.map((row, r) =>
+          row.map((op, c) => (
+            <rect
+              key={`${r}-${c}`}
+              x={10 + c * 21}
+              y={12 + r * 19.5}
+              width="17.5"
+              height="16"
+              rx="1.5"
+              fill="currentColor"
+              fillOpacity={op}
+            />
+          ))
+        )}
+
+        {/* HLSL shader water ripple paths */}
+        <path
+          d="M 14 42 Q 36 35, 58 42 T 108 42"
+          fill="none"
+          stroke="var(--ochre)"
+          strokeOpacity="0.88"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
+        <path
+          d="M 18 66 Q 42 59, 66 66 T 106 66"
+          fill="none"
+          stroke="var(--ochre)"
+          strokeOpacity="0.72"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+        />
+
+        {/* Stylized shrimp/unit markers inside active pond tiles */}
+        <circle cx="60" cy="40" r="3.4" fill="var(--ochre)" />
+        <circle cx="81" cy="60" r="3" fill="var(--ochre)" />
+        <circle cx="38" cy="59" r="2.2" fill="var(--ochre)" fillOpacity="0.85" />
+
+        {/* Bottom mini resource gauges (O2 & LV) */}
+        <text x="6" y="108" fontSize="8" fontWeight="700" fill="currentColor" fillOpacity="0.75" fontFamily="var(--font-mono)">
+          O2
+        </text>
+        <rect x="24" y="102" width="44" height="5.5" rx="1" fill="currentColor" fillOpacity="0.16" />
+        <rect x="24" y="102" width="35" height="5.5" rx="1" fill="currentColor" fillOpacity="0.78" />
+
+        <text x="76" y="108" fontSize="8" fontWeight="700" fill="currentColor" fillOpacity="0.75" fontFamily="var(--font-mono)">
+          LV
+        </text>
+        <rect x="94" y="102" width="24" height="5.5" rx="1" fill="currentColor" fillOpacity="0.16" />
+        <rect x="94" y="102" width="17" height="5.5" rx="1" fill="currentColor" fillOpacity="0.78" />
+
+        <text x="6" y="124" fontSize="7.8" fontWeight="600" fill="currentColor" fillOpacity="0.64" fontFamily="var(--font-mono)">
+          POND SIM / HLSL
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+function WideVisualPanel({ art }: { art: ProjectCaseStudy["art"] }) {
+  const meta: Record<ProjectCaseStudy["art"], [string, string, string, string]> = {
+    waveform: ["SIGNAL / DP", "LSTM", "FL + DP", "MIA EVAL"],
+    mesh: ["TOPOLOGY", "DOCKER", "POLYGLOT", "REALTIME"],
+    prism: ["SPATIAL / XR", "3D LAB", "THREE.JS", "RUST"],
+    pond: ["POND / HLSL", "2D SIM", "UNITY C#", "SHADERS"],
+  };
+  const [tl, tr, bl, br] = meta[art];
 
   return (
     <div className="project-visual-pane" aria-hidden="true">
       <div className="pane-head">
-        <span>TOPOLOGY</span>
-        <span>DOCKER</span>
+        <span>{tl}</span>
+        <span>{tr}</span>
       </div>
-      <svg viewBox="0 0 200 116" className="pane-svg">
-        {/* 4 dedicated non-overlapping rounded orthogonal routes meeting cleanly at center hub (100, 58) */}
-        <path
-          d="M 76 30 H 95 Q 100 30 100 35 V 53"
-          fill="none"
-          stroke="var(--jade)"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-        />
-        <path
-          d="M 124 30 H 105 Q 100 30 100 35 V 53"
-          fill="none"
-          stroke="var(--jade)"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-        />
-        <path
-          d="M 76 86 H 95 Q 100 86 100 81 V 63"
-          fill="none"
-          stroke="currentColor"
-          strokeOpacity="0.45"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-        />
-        <path
-          d="M 124 86 H 105 Q 100 86 100 81 V 63"
-          fill="none"
-          stroke="currentColor"
-          strokeOpacity="0.45"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-        />
-
-        {/* Central bus hub junction */}
-        <circle cx="100" cy="58" r="5" fill="var(--jade)" />
-        <circle cx="100" cy="58" r="2" fill="var(--paper)" />
-
-        {/* Clean edge port connectors */}
-        <circle cx="76" cy="30" r="2.2" fill="var(--jade)" />
-        <circle cx="124" cy="30" r="2.2" fill="var(--jade)" />
-        <circle cx="76" cy="86" r="2" fill="currentColor" fillOpacity="0.55" />
-        <circle cx="124" cy="86" r="2" fill="currentColor" fillOpacity="0.55" />
-
-        {/* 4 symmetrical architectural service blocks */}
-        <rect x="10" y="17" width="66" height="26" rx="1.5" fill="var(--jade)" />
-        <text x="43" y="33.5" textAnchor="middle" fontSize="9.2" fontWeight="700" fill="var(--jade-fg)" fontFamily="var(--font-mono)">
-          WS GATE
-        </text>
-
-        <rect x="124" y="17" width="66" height="26" rx="1.5" fill="currentColor" fillOpacity="0.08" stroke="currentColor" strokeOpacity="0.7" strokeWidth="1.2" />
-        <text x="157" y="33.5" textAnchor="middle" fontSize="9.2" fontWeight="700" fill="currentColor" fontFamily="var(--font-mono)">
-          ARENA JS
-        </text>
-
-        <rect x="10" y="73" width="66" height="26" rx="1.5" fill="currentColor" fillOpacity="0.08" stroke="currentColor" strokeOpacity="0.7" strokeWidth="1.2" />
-        <text x="43" y="89.5" textAnchor="middle" fontSize="9.2" fontWeight="700" fill="currentColor" fontFamily="var(--font-mono)">
-          JAVA SVC
-        </text>
-
-        <rect x="124" y="73" width="66" height="26" rx="1.5" fill="none" stroke="var(--jade)" strokeWidth="1.4" />
-        <text x="157" y="89.5" textAnchor="middle" fontSize="9.2" fontWeight="700" fill="var(--jade)" fontFamily="var(--font-mono)">
-          STATE
-        </text>
-      </svg>
+      {art === "waveform" && <BiometricWaveformSvg />}
+      {art === "mesh" && <TopologyBusSvg />}
+      {art === "prism" && <SpatialDissectionSvg wide />}
+      {art === "pond" && <PondSimulationSvg wide />}
       <div className="pane-foot">
-        <span>POLYGLOT</span>
-        <span>REALTIME</span>
+        <span>{bl}</span>
+        <span>{br}</span>
       </div>
     </div>
-  );
-}
-
-function CompactCornerArt({ art }: { art: "prism" | "pond" }) {
-  if (art === "prism") {
-    return (
-      <svg viewBox="0 0 88 88" className="compact-corner-art" aria-hidden="true">
-        {/* 3-tone architectural isometric cube strictly inside safe viewBox [8..80] */}
-        {/* Top face */}
-        <polygon points="44,8 78,26 44,44 10,26" fill="currentColor" fillOpacity="0.2" />
-        {/* Left face */}
-        <polygon points="10,26 44,44 44,80 10,62" fill="currentColor" fillOpacity="0.1" />
-        {/* Right face */}
-        <polygon points="44,44 78,26 78,62 44,80" fill="currentColor" fillOpacity="0.04" />
-        {/* Crisp outer & inner architectural edges */}
-        <polygon
-          points="44,8 78,26 78,62 44,80 10,62 10,26"
-          fill="none"
-          stroke="currentColor"
-          strokeOpacity="0.72"
-          strokeWidth="1.35"
-          strokeLinejoin="round"
-        />
-        <polyline
-          points="10,26 44,44 78,26"
-          fill="none"
-          stroke="currentColor"
-          strokeOpacity="0.65"
-          strokeWidth="1.2"
-          strokeLinejoin="round"
-        />
-        <line x1="44" y1="44" x2="44" y2="80" stroke="currentColor" strokeOpacity="0.65" strokeWidth="1.2" />
-        {/* Inner dissection cross-section plane */}
-        <polygon
-          points="44,18 62,27.5 44,37 26,27.5"
-          fill="currentColor"
-          fillOpacity="0.22"
-          stroke="currentColor"
-          strokeOpacity="0.88"
-          strokeWidth="1"
-          strokeDasharray="2.5 2"
-          strokeLinejoin="round"
-        />
-        <circle cx="44" cy="44" r="2.2" fill="currentColor" fillOpacity="0.9" />
-      </svg>
-    );
-  }
-
-  const cells: { r: number; c: number; lvl: number }[] = [];
-  for (let r = 0; r < 4; r += 1) {
-    for (let c = 0; c < 4; c += 1) {
-      if (c + (3 - r) < 2) continue;
-      const lvl = (r === 1 && c === 2) ? 0.72 : (r + c) % 2 === 0 ? 0.38 : 0.16;
-      cells.push({ r, c, lvl });
-    }
-  }
-  return (
-    <svg viewBox="0 0 80 80" className="compact-corner-art" aria-hidden="true">
-      {cells.map((cell, idx) => (
-        <rect
-          key={idx}
-          x={cell.c * 19 + 4}
-          y={cell.r * 19 + 4}
-          width="15"
-          height="15"
-          rx="1.5"
-          fill="currentColor"
-          fillOpacity={cell.lvl}
-        />
-      ))}
-    </svg>
   );
 }
 
 function TiltProjectCard({
   project,
   stars,
+  forceWide,
   onOpen,
   reducedMotion,
 }: {
   project: ProjectCaseStudy;
   stars: number;
+  forceWide: boolean;
   onOpen: () => void;
   reducedMotion: boolean;
 }) {
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
-  const isWide = project.layout === "wide";
+  const isWide = forceWide || project.layout === "wide";
 
   const handleMove = (e: React.PointerEvent<HTMLButtonElement>) => {
     if (reducedMotion) return;
@@ -307,19 +314,37 @@ function TiltProjectCard({
       transition={{ type: "spring", stiffness: 260, damping: 22 }}
       style={{ transformPerspective: 900 }}
     >
-      {!isWide && (project.art === "prism" || project.art === "pond") && (
-        <CompactCornerArt art={project.art} />
-      )}
-
       <div className="project-main">
-        <div className="project-stack">
-          <span className="project-meta">
-            {isWide ? `${project.repo} / ${project.status}` : project.status}
-          </span>
-          <h3 className="project-title">{project.title}</h3>
-          {project.subtitle && <p className="project-sub">{project.subtitle}</p>}
-          <p className="project-desc">{project.summary}</p>
-        </div>
+        {isWide ? (
+          <div className="project-stack">
+            <span className="project-meta">
+              {project.repo} / {project.status}
+            </span>
+            <h3 className="project-title">{project.title}</h3>
+            {project.subtitle && <p className="project-sub">{project.subtitle}</p>}
+            <p className="project-desc">{project.summary}</p>
+            {forceWide && (
+              <ul className="expanded-highlights">
+                {project.architecture.slice(0, 2).map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ) : (
+          <div className="compact-split">
+            <div className="project-stack">
+              <span className="project-meta">{project.status}</span>
+              <h3 className="project-title">{project.title}</h3>
+              {project.subtitle && <p className="project-sub">{project.subtitle}</p>}
+              <p className="project-desc">{project.summary}</p>
+            </div>
+            <div className="compact-art-box" aria-hidden="true">
+              {project.art === "prism" && <SpatialDissectionSvg />}
+              {project.art === "pond" && <PondSimulationSvg />}
+            </div>
+          </div>
+        )}
 
         <div className="project-foot">
           <div className="tag-row">
@@ -336,9 +361,7 @@ function TiltProjectCard({
         </div>
       </div>
 
-      {isWide && (project.art === "waveform" || project.art === "mesh") && (
-        <WideVisualPanel art={project.art} />
-      )}
+      {isWide && <WideVisualPanel art={project.art} />}
     </motion.button>
   );
 }
@@ -399,6 +422,7 @@ export function FeaturedWork({
                 key={p.id}
                 project={p}
                 stars={repoStars[p.repo] || 0}
+                forceWide={false}
                 onOpen={() => onOpenProject(p)}
                 reducedMotion={reducedMotion}
               />
@@ -410,6 +434,7 @@ export function FeaturedWork({
                 key={p.id}
                 project={p}
                 stars={repoStars[p.repo] || 0}
+                forceWide={false}
                 onOpen={() => onOpenProject(p)}
                 reducedMotion={reducedMotion}
               />
@@ -417,12 +442,13 @@ export function FeaturedWork({
           </div>
         </div>
       ) : (
-        <div className="work-grid-filtered">
+        <div className="work-rows">
           {filtered.map((p) => (
             <TiltProjectCard
               key={p.id}
               project={p}
               stars={repoStars[p.repo] || 0}
+              forceWide={true}
               onOpen={() => onOpenProject(p)}
               reducedMotion={reducedMotion}
             />

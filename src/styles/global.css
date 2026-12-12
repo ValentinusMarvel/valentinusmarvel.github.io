@@ -606,14 +606,39 @@ p {
   margin: 6px 0;
 }
 
-.compact-corner-art {
-  position: absolute;
-  top: 16px;
-  right: 18px;
-  width: 72px;
-  height: 72px;
-  z-index: 1;
-  pointer-events: none;
+.compact-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(112px, 0.85fr);
+  gap: 14px;
+  align-items: center;
+}
+
+.compact-art-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-left: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  min-width: 0;
+}
+
+.compact-art-svg {
+  width: 100%;
+  max-width: 126px;
+  height: auto;
+  display: block;
+}
+
+.expanded-highlights {
+  margin: 10px 0 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.82rem;
+  line-height: 1.44;
+  opacity: 0.86;
+  max-width: 58ch;
 }
 
 .project-foot {
@@ -1373,6 +1398,17 @@ p {
   .project-visual-pane {
     border-left: none;
     border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  }
+
+  .compact-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .compact-art-box {
+    border-left: none;
+    border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    padding-top: 12px;
+    justify-content: flex-start;
   }
 
   .project-main {
