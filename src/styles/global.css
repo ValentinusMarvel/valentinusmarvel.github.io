@@ -49,6 +49,169 @@ p {
   padding: 0 24px;
 }
 
+.page-foreground,
+.footer-wrap {
+  position: relative;
+  z-index: 2;
+}
+
+/* Dynamic Multi-Layer Page Parallax Backdrop */
+.backdrop-root {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.backdrop-grid {
+  position: absolute;
+  inset: -140px -40px;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--rule-soft) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--rule-soft) 45%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.backdrop-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.backdrop-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.backdrop-rail {
+  position: absolute;
+  top: 74px;
+  bottom: 24px;
+  width: 8px;
+  border-left: 1px solid color-mix(in srgb, var(--rule-soft) 75%, transparent);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--ink-muted) 45%, transparent) 0px,
+    color-mix(in srgb, var(--ink-muted) 45%, transparent) 1px,
+    transparent 1px,
+    transparent 24px
+  );
+  background-size: 6px 24px;
+  background-repeat: repeat-y;
+  display: none;
+}
+
+.backdrop-rail-left {
+  left: 18px;
+}
+
+.backdrop-rail-right {
+  right: 18px;
+  border-left: none;
+  border-right: 1px solid color-mix(in srgb, var(--rule-soft) 75%, transparent);
+  background-position: right top;
+}
+
+.rail-progress {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2.5px;
+  background-color: var(--crimson);
+  transform-origin: 50% 0%;
+  opacity: 0.78;
+}
+
+.backdrop-rail-left .rail-progress {
+  left: -1.5px;
+}
+
+.backdrop-rail-right .rail-progress {
+  right: -1.5px;
+}
+
+.bg-shape {
+  position: absolute;
+  display: block;
+}
+
+.bg-orbit-tl {
+  top: 48px;
+  left: -58px;
+  width: 250px;
+  height: 250px;
+  opacity: 0.78;
+}
+
+.bg-disc-mr {
+  top: 44vh;
+  right: -54px;
+  width: 220px;
+  height: 220px;
+}
+
+.bg-hex-bl {
+  top: 78vh;
+  left: -32px;
+  width: 196px;
+  height: 196px;
+}
+
+.bg-accent-l1 {
+  top: 52vh;
+  left: 28px;
+  width: 84px;
+  height: 84px;
+}
+
+.bg-accent-r2 {
+  top: 86vh;
+  right: 26px;
+  width: 92px;
+  height: 92px;
+}
+
+.bg-near-r1 {
+  top: 20vh;
+  right: 34px;
+  width: 58px;
+  height: 58px;
+}
+
+.bg-near-l2 {
+  top: 98vh;
+  left: 42px;
+  width: 60px;
+  height: 60px;
+}
+
+@media (min-width: 1240px) {
+  .backdrop-rail {
+    display: block;
+  }
+}
+
+@media (max-width: 900px) {
+  .bg-orbit-tl,
+  .bg-disc-mr,
+  .bg-hex-bl {
+    opacity: 0.42;
+  }
+
+  .bg-accent-l1,
+  .bg-accent-r2,
+  .bg-near-r1,
+  .bg-near-l2 {
+    opacity: 0.5;
+  }
+}
+
 /* Sticky Swiss Header */
 .nav-wrap {
   position: sticky;

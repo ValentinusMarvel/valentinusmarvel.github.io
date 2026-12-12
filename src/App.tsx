@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import githubData from "./data/githubData.json";
 import type { DisciplineKey, ProjectCaseStudy } from "./data/portfolioContent";
 import { Navbar } from "./components/Navbar";
+import { DynamicBackdrop } from "./components/DynamicBackdrop";
 import { HeroScene } from "./components/HeroScene";
 import { FeaturedWork } from "./components/FeaturedWork";
 import { TechStack } from "./components/TechStack";
@@ -47,12 +48,14 @@ export function App() {
 
   return (
     <>
+      <DynamicBackdrop theme={theme} />
+
       <Navbar
         theme={theme}
         onToggleTheme={() => setTheme((prev) => (prev === "light" ? "dark" : "light"))}
       />
 
-      <main>
+      <main className="page-foreground">
         <HeroScene
           theme={theme}
           totalContributions={githubData.total_contributions}
