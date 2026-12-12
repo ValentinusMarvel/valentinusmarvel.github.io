@@ -125,8 +125,8 @@ function TopologyBusSvg() {
 
 function SpatialDissectionSvg({ wide = false }: { wide?: boolean }) {
   return (
-    <svg viewBox={wide ? "0 0 200 124" : "0 0 126 140"} className={wide ? "pane-svg" : "compact-art-svg"}>
-      <g transform={wide ? "translate(34, 4)" : "translate(0, 6)"}>
+    <svg viewBox={wide ? "0 0 200 136" : "0 0 132 138"} className={wide ? "pane-svg" : "compact-art-svg"}>
+      <g transform={wide ? "translate(34, 4)" : "translate(2, 4)"}>
         {/* Subtle concentric spatial scan arc & coordinate crosshair */}
         <ellipse
           cx="64"
@@ -184,8 +184,8 @@ function PondSimulationSvg({ wide = false }: { wide?: boolean }) {
   ];
 
   return (
-    <svg viewBox={wide ? "0 0 200 124" : "0 0 126 140"} className={wide ? "pane-svg" : "compact-art-svg"}>
-      <g transform={wide ? "translate(32, 4)" : "translate(2, 6)"}>
+    <svg viewBox={wide ? "0 0 200 122" : "0 0 126 138"} className={wide ? "pane-svg" : "compact-art-svg"}>
+      <g transform={wide ? "translate(39, 4)" : "translate(2, 4)"}>
         {/* Pond basin frame */}
         <rect x="4" y="6" width="114" height="88" rx="2" fill="currentColor" fillOpacity="0.06" stroke="currentColor" strokeOpacity="0.38" strokeWidth="1.2" />
 
@@ -241,9 +241,11 @@ function PondSimulationSvg({ wide = false }: { wide?: boolean }) {
         <rect x="94" y="102" width="24" height="5.5" rx="1" fill="currentColor" fillOpacity="0.16" />
         <rect x="94" y="102" width="17" height="5.5" rx="1" fill="currentColor" fillOpacity="0.78" />
 
-        <text x="6" y="124" fontSize="7.8" fontWeight="600" fill="currentColor" fillOpacity="0.64" fontFamily="var(--font-mono)">
-          POND SIM / HLSL
-        </text>
+        {!wide && (
+          <text x="6" y="124" fontSize="7.8" fontWeight="600" fill="currentColor" fillOpacity="0.64" fontFamily="var(--font-mono)">
+            POND SIM / HLSL
+          </text>
+        )}
       </g>
     </svg>
   );
