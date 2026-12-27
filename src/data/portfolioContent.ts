@@ -1,4 +1,11 @@
-export type DisciplineKey = "all" | "ai" | "xr" | "game" | "distributed";
+export type DisciplineKey = "all" | "ai" | "xr" | "game" | "distributed" | "systems";
+
+export interface FlagshipLink {
+  name: string;
+  lang: string;
+  catalogUrl: string;
+  repoUrl: string;
+}
 
 export interface ProjectCaseStudy {
   id: string;
@@ -9,9 +16,13 @@ export interface ProjectCaseStudy {
   discipline: Exclude<DisciplineKey, "all">;
   layout: "wide" | "compact";
   theme: "invert" | "cobalt" | "ochre" | "paper";
-  art: "waveform" | "prism" | "pond" | "mesh";
+  art: "waveform" | "prism" | "pond" | "mesh" | "systems";
   url: string;
   ctaLabel: string;
+  ctaBadge?: string;
+  secondaryUrl?: string;
+  secondaryCtaLabel?: string;
+  flagships?: FlagshipLink[];
   summary: string;
   tags: string[];
   problem: string;
@@ -154,6 +165,73 @@ export const FEATURED_PROJECTS: ProjectCaseStudy[] = [
   },
 ];
 
+export const TINKERVERSE_ORG: ProjectCaseStudy = {
+  id: "tinkerverse",
+  repo: "tinkerverse-dev",
+  title: "TinkerVerse",
+  subtitle: "40 standalone systems / 9 languages / 0 alerts",
+  status: "Public organization",
+  discipline: "systems",
+  layout: "wide",
+  theme: "paper",
+  art: "systems",
+  url: "https://tinkerverse-dev.github.io/",
+  ctaLabel: "Open Catalog",
+  ctaBadge: "Catalog",
+  secondaryUrl: "https://github.com/tinkerverse-dev",
+  secondaryCtaLabel: "GitHub Org",
+  summary:
+    "Public systems engineering organization housing 40 standalone projects across 9 languages, verified with SHA-pinned Linux CI, CodeQL analysis, MIT licensing, and SLSA provenance.",
+  tags: ["x86 OS", "Go Docker", "C11 TCP/IP", "Rust Browser", "RISC-V", "NumPy LLM"],
+  problem:
+    "Modern software engineering often treats operating systems, container runtimes, network stacks, browser engines, and CPUs as opaque abstractions.",
+  architecture: [
+    "42 public repositories spanning 6 core domains: OS & Hardware, Storage & Consensus, Systems & Net, Compilers & Web, Graphics & Games, and ML & Spatial.",
+    "9 language groups from x86 ASM + C11 and Verilog-2001 to Rust, Go 1.24, C++20, Java 21 LTS, JavaScript ESM, and Python 3.11+.",
+    "42/42 SHA-pinned Linux CI pipelines green, zero open Secret Scanning / Dependabot / CodeQL alerts, SSH-signed commits, and 6/6 flagships with SLSA Build Provenance Attestation.",
+  ],
+  outcome:
+    "Published 40/40 versioned releases (v1.0.0 plus v1.0.1 security patches on go-docker, go-bittorrent, and js-minipack) alongside a searchable catalog at tinkerverse-dev.github.io.",
+  flagships: [
+    {
+      name: "x86-os-kernel",
+      lang: "x86 ASM + C11",
+      catalogUrl: "https://tinkerverse-dev.github.io/?repo=x86-os-kernel",
+      repoUrl: "https://github.com/tinkerverse-dev/x86-os-kernel",
+    },
+    {
+      name: "go-docker",
+      lang: "Go 1.24",
+      catalogUrl: "https://tinkerverse-dev.github.io/?repo=go-docker",
+      repoUrl: "https://github.com/tinkerverse-dev/go-docker",
+    },
+    {
+      name: "c-tcp-ip-stack",
+      lang: "C11",
+      catalogUrl: "https://tinkerverse-dev.github.io/?repo=c-tcp-ip-stack",
+      repoUrl: "https://github.com/tinkerverse-dev/c-tcp-ip-stack",
+    },
+    {
+      name: "rs-browser-engine",
+      lang: "Rust",
+      catalogUrl: "https://tinkerverse-dev.github.io/?repo=rs-browser-engine",
+      repoUrl: "https://github.com/tinkerverse-dev/rs-browser-engine",
+    },
+    {
+      name: "verilog-riscv-cpu",
+      lang: "Verilog-2001",
+      catalogUrl: "https://tinkerverse-dev.github.io/?repo=verilog-riscv-cpu",
+      repoUrl: "https://github.com/tinkerverse-dev/verilog-riscv-cpu",
+    },
+    {
+      name: "py-mini-llm",
+      lang: "Python 3.11+",
+      catalogUrl: "https://tinkerverse-dev.github.io/?repo=py-mini-llm",
+      repoUrl: "https://github.com/tinkerverse-dev/py-mini-llm",
+    },
+  ],
+};
+
 export const ARCHIVE_REPOS: ArchiveRepo[] = [
   {
     repo: "mindpath",
@@ -192,7 +270,7 @@ export const TECH_STACK = [
     index: "03",
     category: "Backend & Infra",
     accent: "ochre",
-    items: ["Java", "Go", "PHP / Laravel", "Rust", "Kotlin", "PostgreSQL", "Docker"],
+    items: ["C / C++", "Go", "Rust", "Java", "Verilog", "PHP", "Kotlin", "PostgreSQL", "Docker"],
   },
   {
     index: "04",

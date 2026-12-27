@@ -1444,6 +1444,63 @@ p {
   color: var(--ink-sub);
 }
 
+.modal-flagships {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.flagship-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  background-color: var(--paper-alt);
+  color: var(--ink);
+  border: 1px solid var(--rule-soft);
+  border-radius: var(--radius-sharp);
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.flagship-link:hover {
+  transform: translate(-1px, -1px);
+  border-color: var(--rule);
+}
+
+.flagship-link:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.flagship-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.flagship-name {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.flagship-lang {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
+.modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 /* Magnetic Footer */
 .footer-wrap {
   padding: 48px 0 56px;
@@ -1585,7 +1642,8 @@ p {
 
   .kpi-cross,
   .lang-grid,
-  .connect-grid {
+  .connect-grid,
+  .modal-flagships {
     grid-template-columns: minmax(0, 1fr);
   }
 

@@ -77,6 +77,29 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </ul>
               </div>
 
+              {project.flagships && project.flagships.length > 0 && (
+                <div>
+                  <h4 className="kpi-label">Flagship projects</h4>
+                  <div className="modal-flagships">
+                    {project.flagships.map((f) => (
+                      <a
+                        key={f.name}
+                        href={f.catalogUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flagship-link"
+                      >
+                        <div className="flagship-copy">
+                          <span className="flagship-name">{f.name}</span>
+                          <span className="flagship-lang">{f.lang}</span>
+                        </div>
+                        <ArrowUpRight size={13} aria-hidden="true" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               <div>
                 <h4 className="kpi-label">Outcome</h4>
                 <p className="archive-desc">{project.outcome}</p>
@@ -90,16 +113,31 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     </span>
                   ))}
                 </div>
-                {project.url && (
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn-primary"
-                  >
-                    <span>{project.ctaLabel}</span>
-                    <ArrowUpRight size={15} aria-hidden="true" />
-                  </a>
+                {(project.url || project.secondaryUrl) && (
+                  <div className="modal-actions">
+                    {project.secondaryUrl && (
+                      <a
+                        href={project.secondaryUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="ctrl-btn"
+                      >
+                        <span>{project.secondaryCtaLabel || "GitHub"}</span>
+                        <ArrowUpRight size={14} aria-hidden="true" />
+                      </a>
+                    )}
+                    {project.url && (
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="btn-primary"
+                      >
+                        <span>{project.ctaLabel}</span>
+                        <ArrowUpRight size={15} aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
                 )}
               </div>
             </div>

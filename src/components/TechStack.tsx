@@ -15,6 +15,7 @@ export function TechStack() {
   const [selectedGroup, setSelectedGroup] = useState<string | null>(null);
   const [resetKey, setResetKey] = useState(0);
   const reducedMotion = Boolean(useReducedMotion());
+  const totalTools = TECH_STACK.reduce((sum, grp) => sum + grp.items.length, 0);
 
   return (
     <section id="stack" className="shell section-block">
@@ -99,7 +100,7 @@ export function TechStack() {
 
           <div className="sticker-head">
             <span>4 disciplines</span>
-            <span>25 verified tools</span>
+            <span>{totalTools} verified tools</span>
           </div>
         </div>
       </div>

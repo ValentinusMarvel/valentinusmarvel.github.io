@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import {
   ARCHIVE_REPOS,
   FEATURED_PROJECTS,
+  TINKERVERSE_ORG,
   type DisciplineKey,
   type ProjectCaseStudy,
 } from "../data/portfolioContent";
@@ -21,6 +22,7 @@ const FILTERS: { key: DisciplineKey; label: string }[] = [
   { key: "xr", label: "3D & WebXR" },
   { key: "game", label: "Game Dev" },
   { key: "distributed", label: "Distributed" },
+  { key: "systems", label: "Systems" },
 ];
 
 function BiometricWaveformSvg() {
@@ -251,12 +253,60 @@ function PondSimulationSvg({ wide = false }: { wide?: boolean }) {
   );
 }
 
+const SYSTEM_DOMAINS = [
+  { label: "OS & Hardware", color: "var(--crimson)" },
+  { label: "Storage & Consensus", color: "var(--cobalt)" },
+  { label: "Systems & Net", color: "var(--ochre)" },
+  { label: "Compilers & Web", color: "var(--jade)" },
+  { label: "Graphics & Games", color: "var(--cobalt)" },
+  { label: "ML & Spatial", color: "var(--crimson)" },
+];
+
+function SystemsMatrixSvg() {
+  return (
+    <svg viewBox="0 0 280 124" className="pane-svg">
+      {SYSTEM_DOMAINS.map((dom, i) => {
+        const col = i % 2;
+        const row = Math.floor(i / 2);
+        const x = col * 144;
+        const y = 6 + row * 40;
+        return (
+          <g key={dom.label}>
+            <rect
+              x={x + 0.5}
+              y={y + 0.5}
+              width="135"
+              height="32"
+              rx="1"
+              fill="var(--paper)"
+              stroke="var(--rule-soft)"
+              strokeWidth="1"
+            />
+            <rect x={x + 9} y={y + 13} width="6" height="6" fill={dom.color} />
+            <text
+              x={x + 21}
+              y={y + 19.5}
+              fill="var(--ink)"
+              fontFamily="var(--font-mono)"
+              fontSize="8.6"
+              fontWeight="600"
+            >
+              {dom.label}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 function WideVisualPanel({ art }: { art: ProjectCaseStudy["art"] }) {
   const meta: Record<ProjectCaseStudy["art"], [string, string, string, string]> = {
     waveform: ["SIGNAL / DP", "LSTM", "FL + DP", "MIA EVAL"],
     mesh: ["TOPOLOGY", "DOCKER", "POLYGLOT", "REALTIME"],
     prism: ["SPATIAL / XR", "3D LAB", "THREE.JS", "RUST"],
     pond: ["POND / HLSL", "2D SIM", "UNITY C#", "SHADERS"],
+    systems: ["SYSTEMS MATRIX", "40 PROJECTS", "9 LANGUAGES", "CI + SLSA"],
   };
   const [tl, tr, bl, br] = meta[art];
 
@@ -270,6 +320,7 @@ function WideVisualPanel({ art }: { art: ProjectCaseStudy["art"] }) {
       {art === "mesh" && <TopologyBusSvg />}
       {art === "prism" && <SpatialDissectionSvg wide />}
       {art === "pond" && <PondSimulationSvg wide />}
+      {art === "systems" && <SystemsMatrixSvg />}
       <div className="pane-foot">
         <span>{bl}</span>
         <span>{br}</span>
@@ -282,12 +333,14 @@ function TiltProjectCard({
   project,
   stars,
   forceWide,
+  showHighlights,
   onOpen,
   reducedMotion,
 }: {
   project: ProjectCaseStudy;
   stars: number;
   forceWide: boolean;
+  showHighlights?: boolean;
   onOpen: () => void;
   reducedMotion: boolean;
 }) {
@@ -325,7 +378,7 @@ function TiltProjectCard({
             <h3 className="project-title">{project.title}</h3>
             {project.subtitle && <p className="project-sub">{project.subtitle}</p>}
             <p className="project-desc">{project.summary}</p>
-            {forceWide && (
+            {showHighlights && (
               <ul className="expanded-highlights">
                 {project.architecture.slice(0, 2).map((item) => (
                   <li key={item}>{item}</li>
@@ -350,14 +403,14 @@ function TiltProjectCard({
 
         <div className="project-foot">
           <div className="tag-row">
-            {project.tags.slice(0, 4).map((tag) => (
+            {project.tags.slice(0, project.id === "tinkerverse" ? 6 : 4).map((tag) => (
               <span key={tag} className="tag-chip">
                 {tag}
               </span>
             ))}
           </div>
           <span className="project-cta">
-            <span>{stars > 0 ? `Star ${stars}` : "Details"}</span>
+            <span>{stars > 0 ? `Star ${stars}` : project.ctaBadge || "Details"}</span>
             <ArrowUpRight size={14} aria-hidden="true" />
           </span>
         </div>
@@ -375,10 +428,11 @@ export function FeaturedWork({
   repoStars,
 }: FeaturedWorkProps) {
   const reducedMotion = Boolean(useReducedMotion());
+  const allProjects = [...FEATURED_PROJECTS, TINKERVERSE_ORG];
   const filtered =
     activeFilter === "all"
-      ? FEATURED_PROJECTS
-      : FEATURED_PROJECTS.filter((p) => p.discipline === activeFilter);
+      ? allProjects
+      : allProjects.filter((p) => p.discipline === activeFilter);
 
   return (
     <section id="work" className="shell section-block">
@@ -442,6 +496,14 @@ export function FeaturedWork({
               />
             ))}
           </div>
+          <TiltProjectCard
+            project={TINKERVERSE_ORG}
+            stars={0}
+            forceWide={true}
+            showHighlights={false}
+            onOpen={() => onOpenProject(TINKERVERSE_ORG)}
+            reducedMotion={reducedMotion}
+          />
         </div>
       ) : (
         <div className="work-rows">
@@ -451,6 +513,7 @@ export function FeaturedWork({
               project={p}
               stars={repoStars[p.repo] || 0}
               forceWide={true}
+              showHighlights={true}
               onOpen={() => onOpenProject(p)}
               reducedMotion={reducedMotion}
             />
