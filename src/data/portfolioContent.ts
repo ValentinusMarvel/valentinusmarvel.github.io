@@ -281,14 +281,16 @@ export const TECH_STACK = [
 ] as const;
 
 export const STICKER_TAGS = [
-  { label: "PyTorch", tone: "crimson", rotate: -5, group: "01" },
-  { label: "Unity C#", tone: "jade", rotate: 3, group: "04" },
-  { label: "WebXR 3D", tone: "cobalt", rotate: -3, group: "02" },
-  { label: "Privacy ML", tone: "invert", rotate: 4, group: "01" },
-  { label: "HLSL Shaders", tone: "ochre", rotate: -4, group: "04" },
-  { label: "TypeScript", tone: "cobalt", rotate: 2, group: "02" },
-  { label: "Docker", tone: "paper", rotate: -5, group: "03" },
-  { label: "Microservices", tone: "crimson", rotate: 3, group: "03" },
-  { label: "Three.js", tone: "invert", rotate: -2, group: "02" },
-  { label: "Rust", tone: "ochre", rotate: 5, group: "03" },
+  { label: "PyTorch", tone: "crimson", rotate: -4, group: "01" },
+  { label: "Rust", tone: "ochre", rotate: 4, group: "03" },
+  { label: "Unity C#", tone: "jade", rotate: -2, group: "04" },
+  { label: "WebXR 3D", tone: "cobalt", rotate: 3, group: "02" },
+  { label: "C / C++", tone: "invert", rotate: 3, group: "03" },
+  { label: "Privacy ML", tone: "crimson", rotate: -3, group: "01" },
+  { label: "HLSL Shaders", tone: "ochre", rotate: 4, group: "04" },
+  { label: "Go", tone: "cobalt", rotate: -5, group: "03" },
+  { label: "TypeScript", tone: "paper", rotate: 2, group: "02" },
+  { label: "Docker", tone: "invert", rotate: -4, group: "03" },
+  { label: "Verilog", tone: "jade", rotate: 3, group: "03" },
+  { label: "Three.js", tone: "cobalt", rotate: -2, group: "02" },
 ] as const;
